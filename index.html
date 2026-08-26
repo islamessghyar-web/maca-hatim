@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 3D Animator | محرك تحريك المجسمات بالذكاء الاصطناعي</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h1>🤖 AI 3D Animator</h1>
+        <p>تحريك أي مجسم ثلاثي الأبعاد بأمر نصي</p>
+      </div>
+
+      <!-- API Key -->
+      <section class="panel">
+        <h2>1. مفتاح Gemini API</h2>
+        <input type="password" id="apiKey" placeholder="أدخل مفتاح Google AI Studio هنا..." />
+        <button id="saveKeyBtn" class="btn secondary">حفظ المفتاح</button>
+        <p class="hint">احصل على المفتاح مجانًا من <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></p>
+        <p class="warning">⚠️ المفتاح يُحفظ محليًا فقط في متصفحك. لا تشاركه.</p>
+      </section>
+
+      <!-- Upload -->
+      <section class="panel">
+        <h2>2. رفع المجسم (GLB / GLTF)</h2>
+        <div class="drop-zone" id="dropZone">
+          <p>اسحب الملف هنا أو انقر للاختيار</p>
+          <input type="file" id="modelFile" accept=".glb,.gltf,.fbx" hidden />
+        </div>
+        <p class="hint">يفضل تصدير من Blender كـ GLB (File → Export → glTF 2.0). حجم تقريبي 1000 وحدة جيد.</p>
+        <div id="modelInfo" class="info hidden"></div>
+      </section>
+
+      <!-- Prompt -->
+      <section class="panel">
+        <h2>3. أمر التحريك</h2>
+        <textarea id="prompt" rows="4" placeholder="مثال: اجعل المجسم يدور حول المحور Y ببطء&#10;أو: اجعل الشخصية تمشي للأمام ثم تتوقف&#10;أو: اجعل الذراع اليمنى ترفع وتخفض بشكل متكرر"></textarea>
+        <button id="generateBtn" class="btn primary" disabled>🎬 توليد التحريك بالذكاء الاصطناعي</button>
+        <div id="status" class="status"></div>
+      </section>
+
+      <!-- Models Fallback -->
+      <section class="panel">
+        <h2>نماذج Gemini المستخدمة (Fallback)</h2>
+        <ul id="modelList" class="model-list">
+          <li data-model="gemini-3.7-flash">gemini-3.7-flash</li>
+          <li data-model="gemini-3.6-flash">gemini-3.6-flash</li>
+          <li data-model="gemini-3.5-flash">gemini-3.5-flash</li>
+          <li data-model="gemini-3.5-flash-lite">gemini-3.5-flash-lite</li>
+          <li data-model="gemini-3.1-pro-preview">gemini-3.1-pro-preview</li>
+          <li data-model="gemini-3.1-flash-lite">gemini-3.1-flash-lite</li>
+          <li data-model="gemini-2.5-pro">gemini-2.5-pro</li>
+          <li data-model="gemini-2.5-flash">gemini-2.5-flash</li>
+          <li data-model="gemini-2.5-flash-lite">gemini-2.5-flash-lite</li>
+        </ul>
+        <p class="hint">إذا فشل نموذج ينتقل تلقائيًا للتالي.</p>
+      </section>
+
+      <!-- Export -->
+      <section class="panel">
+        <h2>4. تصدير</h2>
+        <button id="downloadJsonBtn" class="btn secondary" disabled>📥 تحميل JSON التحريك</button>
+        <button id="downloadPlayCanvasBtn" class="btn secondary" disabled>📥 كود PlayCanvas</button>
+        <button id="downloadThreeBtn" class="btn secondary" disabled>📥 كود Three.js</button>
+      </section>
+    </aside>
+
+    <!-- Viewer -->
+    <main class="viewer-container">
+      <div id="viewer"></div>
+      <div class="viewer-controls">
+        <button id="playBtn" class="btn" disabled>▶️ تشغيل</button>
+        <button id="pauseBtn" class="btn" disabled>⏸️ إيقاف</button>
+        <button id="resetBtn" class="btn" disabled>↺ إعادة</button>
+        <label>
+          سرعة
+          <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1" />
+        </label>
+      </div>
+      <div id="overlay" class="overlay">
+        <p>ارفع مجسمًا ثلاثي الأبعاد وابدأ</p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
